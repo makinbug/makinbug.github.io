@@ -28,6 +28,11 @@ The site is not a shop. It shows your CAD design, 3D printing and laser work, wi
 
 | Date | Decision | Why |
 | --- | --- | --- |
+| 23 Dec 2026 | New look, in two stages: the home page first (Stage 11), then the other pages (Stage 12). Beige buttons everywhere, also "Buy on eBay". This replaces the dark red buttons of 30 Oct | Adi's choice from a draft page |
+| 23 Dec 2026 | Fonts: Gelasio for headings, Carlito for other text (as "MB Text", see `docs/STYLE.md`) | Open source, and served from this site, so every device shows the same text |
+| 23 Dec 2026 | The home page shows the leather key holder and the folding picnic table, and all four reviews | Adi's choice. It replaces the three most watched eBay products |
+| 23 Dec 2026 | Follow WCAG 2.2 level AA (the international accessibility guidelines) | People with disabilities can use the site |
+| 23 Dec 2026 | Stages 11 and 12 come before the CMS and eBay reviews stages (9a, 9b and 10), which are planned but not in this file yet | The home page fields are then set up once |
 | 1 Nov 2026 | One Services page with full cards, no separate service pages. Contact details move to About; no Contact page. No Facebook or Instagram links on the site. No contact form for now | Adi's choice before Stage 7. Less to read and maintain. A form needs an outside service; Adi may look at it later |
 | 30 Oct 2026 | One dark red, `#8d0100` from the long logo, for the logo, icons, buttons and links | Adi's choice after Stage 5. See `docs/STYLE.md` |
 | 30 Oct 2026 | "Makin'Bug, Telford, UK" and info@makinbug.uk are enough on the site. No owner's name or street address | Adi's choice. Settled, so don't ask again |
@@ -58,6 +63,8 @@ Still open: nothing.
 | 6 | Checks before launch | Claude | Haiku |
 | 7 | Domain and email | You, plus one small Claude step | Haiku |
 | 8 | Switch over and close Duda | You | None |
+| 11 | New home page | Claude, you approve | Sonnet |
+| 12 | The same look on the other pages | Claude, you approve | Sonnet |
 
 ## Rules for every session
 
@@ -308,6 +315,39 @@ Email, you:
 - [ ] In a laptop vault session, ask AI to save the plan in the wiki and update the project's links doc.
 
 **Done when:** every box is ticked and Duda is closed.
+
+## Stage 11: new home page
+
+**Who:** Claude, then you.
+
+- [x] Put all home page words, photo names and alt text in `content/_index.md`.
+- [x] Build the page in `layouts/home.html` and `layouts/_partials/home-hero.html`. The other pages stay as they are.
+- [x] Make each photo in several sizes, so phones load small ones (`layouts/_partials/home-photo.html`).
+- [x] Stop the build with a clear error if a photo or its alt text is missing.
+- [x] Mark the key holder and the picnic table as `featured` in `data/products.yaml`, with a `short` name and `button` words.
+- [x] Add Gelasio and MB Text to `static/fonts/`, with their licences.
+- [x] Add a "Skip to content" link to every page.
+- [ ] You: listen to the home page once with a screen reader (software that reads pages aloud), such as Narrator in Windows.
+- [ ] You: merge, then check every link on the live page on the laptop and the phone.
+
+**Done when:** the live home page matches the pictures in the pull request, every link works, and the other pages look as before.
+
+## Stage 12: the same look on the other pages
+
+**Who:** Claude, then you. **You need ready:** Stage 11 live, and you still like it after a few days.
+
+This stage changes colours, shapes and fonts only. No words or page layouts change.
+
+- [ ] Change all buttons to beige, on every page.
+- [ ] Use Gelasio and MB Text on every page. Then remove the Source Serif 4 and Inter files, their licence files, and the lines in `layouts/_partials/site-favicon.html` that load them early.
+- [ ] Remove the coloured blocks above the footer.
+- [ ] Give the cards on the Services page one beige shade in place of the three tints.
+- [ ] Make the lines under the Made to Order group names a quiet beige.
+- [ ] Use the home page's round corners for cards and photos.
+- [ ] Keep links inside sentences underlined, so people can see them.
+- [ ] Update `docs/STYLE.md`, and delete styles that nothing uses any more.
+
+**Done when:** all pages share one look, and no words have changed.
 
 ## Sources
 

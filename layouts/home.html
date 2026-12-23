@@ -1,5 +1,64 @@
+{{- /* Home page. The words are in content/_index.md. The products are the ones marked "featured: true" in data/products.yaml. */ -}}
+{{ define "favicon" }}
+{{ partials.Include "site-icons.html" . }}
+{{- /* The home page fonts. The other pages move to them in Stage 12. */}}
+<link rel="preload" href="{{ "fonts/gelasio-latin-400.woff2" | absURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ "fonts/mb-text-latin-400.woff2" | absURL }}" as="font" type="font/woff2" crossorigin>
+{{ end }}
+
 {{ define "main" }}
-  <article class="mb-page mb-home">
-    {{ .Content }}
-  </article>
+  {{- $half := "(min-width: 75em) 560px, (min-width: 50em) 47vw, 94vw" }}
+  <div class="home">
+    <section aria-labelledby="make">
+      <div class="home-head"><h2 id="make">{{ .Params.services_title }}</h2></div>
+      <div class="home-pair">
+        {{- range $i, $s := .Params.services }}
+        <article class="home-service{{ if eq $i 2 }} home-wide{{ end }}">
+          {{ partials.Include "home-photo.html" (dict "image" .image "alt" .alt "widths" (slice 480 800 1120) "sizes" $half) }}
+          <div>
+            <h3><a href="{{ .link | relURL }}">{{ .title }}</a></h3>
+            <p>{{ .text }}</p>
+          </div>
+        </article>
+        {{- end }}
+      </div>
+    </section>
+
+    {{- with collections.Where (hugo.Data.products | compare.Default (slice)) "featured" true }}
+    <section aria-labelledby="order">
+      <div class="home-head">
+        <h2 id="order">{{ $.Params.products_title }}</h2>
+        {{- with $.Params.products_button }}
+        <a class="home-btn" href="{{ .link | relURL }}">{{ .text }}</a>
+        {{- end }}
+      </div>
+      <div class="home-pair">
+        {{- range . }}
+        <article>
+          {{ partials.Include "home-photo.html" (dict "image" (printf "products/%s" .image) "alt" .alt "widths" (slice 480 800 1120) "sizes" $half) }}
+          <div>
+            <h3>{{ .short | compare.Default .name }}</h3>
+            <a class="home-btn" href="{{ .ebay }}">{{ .button | compare.Default "Buy on eBay" }}</a>
+          </div>
+        </article>
+        {{- end }}
+      </div>
+    </section>
+    {{- end }}
+
+    {{- with .Params.reviews }}
+    <section aria-labelledby="say">
+      <div class="home-head"><h2 id="say">{{ $.Params.reviews_title }}</h2></div>
+      <div class="home-reviews">
+        {{- range . }}
+        <figure>
+          <blockquote>"{{ .text }}"</blockquote>
+          <figcaption>{{ .from }}</figcaption>
+        </figure>
+        {{- end }}
+      </div>
+    </section>
+    {{- end }}
+
+  </div>
 {{ end }}
