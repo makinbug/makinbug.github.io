@@ -1,12 +1,16 @@
-{{- /* Header for every page: menu, then the page title and its one-line description (or lede lines). */ -}}
+{{- /* Header for every page: menu, then the page title and its one-line description (or lede lines). The home page has its own top part. */ -}}
 <header class="mb-top">
   {{ partials.Include "site-navigation.html" . }}
-  <div class="mb-hero{{ if .IsHome }} mb-hero-home{{ end }}">
+  <div id="content" tabindex="-1"></div>
+  {{- if .IsHome }}
+  {{ partials.Include "home-hero.html" . }}
+  {{- else }}
+  <div class="mb-hero">
     {{- $headline := .Params.headline | compare.Default .Title | compare.Default site.Title }}
     <h1>{{ if reflect.IsSlice $headline }}{{ range $headline }}<span class="mb-line">{{ . }}</span>{{ end }}{{ else }}{{ $headline }}{{ end }}</h1>
     {{- with .Params.lede | compare.Default .Params.description }}
     <p class="mb-lede">{{ if reflect.IsSlice . }}{{ range . }}<span class="mb-line">{{ . }}</span>{{ end }}{{ else }}{{ . }}{{ end }}</p>
     {{- end }}
   </div>
-  {{- if .IsHome }}{{ partials.Include "mb-blocks.html" (dict "where" "top") }}{{ end }}
+  {{- end }}
 </header>

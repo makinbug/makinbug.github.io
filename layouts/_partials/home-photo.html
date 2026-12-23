@@ -1,0 +1,27 @@
+{{- /*
+  One home page photo, in several sizes so phones load a small one.
+  Give it: image ("work/x.jpg" or "products/x.jpg"), alt, widths, sizes, first (true for the top photo only).
+  The build stops with a clear error if the photo or its alt text is missing.
+*/ -}}
+{{- $res := false -}}
+{{- if strings.HasPrefix .image "work/" -}}
+  {{- with site.GetPage "/work" }}{{ $res = .Resources.Get (strings.TrimPrefix "work/" $.image) }}{{ end -}}
+{{- else if strings.HasPrefix .image "products/" -}}
+  {{- $res = resources.Get .image -}}
+{{- end -}}
+{{- if not $res -}}
+  {{- errorf "home page: no photo %q. Use \"work/name.jpg\" (in content/work/) or \"products/name.jpg\" (in assets/products/)" .image -}}
+{{- else if not .alt -}}
+  {{- errorf "home page: photo %q has no alt text" .image -}}
+{{- else -}}
+  {{- $set := slice -}}
+  {{- $last := false -}}
+  {{- range .widths -}}
+    {{- if le . $res.Width -}}
+      {{- $last = $res.Resize (printf "%dx q82" .) -}}
+      {{- $set = $set | append (printf "%s %dw" $last.RelPermalink .) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if not $last }}{{ $last = $res }}{{ end -}}
+  <img src="{{ $last.RelPermalink }}"{{ with $set }} srcset="{{ delimit . ", " }}" sizes="{{ $.sizes }}"{{ end }} width="{{ $last.Width }}" height="{{ $last.Height }}" alt="{{ .alt }}"{{ if .first }} fetchpriority="high"{{ else }} loading="lazy"{{ end }}>
+{{- end -}}

@@ -36,6 +36,8 @@ Every product has one entry in `data/products.yaml` and one photo in `assets/pro
   text: "One or two plain lines about the product."
   weight: 10
   featured: true
+  short: "ODIN speedloader adapter"
+  button: "Buy the adapter on eBay"
 ```
 
 | Line | What to put |
@@ -47,7 +49,9 @@ Every product has one entry in `data/products.yaml` and one photo in `assets/pro
 | `alt` | A short description of the photo, for people who can't see it. |
 | `text` | Optional. One or two plain lines. Leave the whole line out if you have nothing to say. |
 | `weight` | The order inside the group. Lower numbers come first. Use steps of 10, so you can add one between later. |
-| `featured` | Put `featured: true` only on the 3 products for the home page. Leave the line out for all others. If you add a fourth, remove one of the others first. |
+| `featured` | Put `featured: true` only on the 2 products for the home page. Leave the line out for all others. If you add a third, remove one of the others first. |
+| `short` | Only for a featured product. A short name for the home page, because the eBay title is long. |
+| `button` | Only for a featured product. The words on its home page button, such as `Buy the key holder on eBay`. |
 
 ## Rules for the file
 

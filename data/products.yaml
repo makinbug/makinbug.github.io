@@ -3,7 +3,8 @@
 # 18 listings in stock. Left out: Titanium Bag Support Decaleur (226721239559), out of stock.
 # Photos are in assets/products/. See docs/ADD-A-PRODUCT.md.
 # name is the eBay title. No descriptions (Adi, 29 Oct 2026).
-# featured: picked by most watchers on eBay. Change if you like.
+# featured: the two products on the home page, picked by Adi (23 Dec 2026). Change if you like.
+# short and button: only for featured products. See docs/ADD-A-PRODUCT.md.
 
 # ---------- Miscellaneous Bits ----------
 
@@ -20,6 +21,9 @@
   image: "leather-key-holder.jpg"
   alt: "Leather key holder with a solid brass fitting"
   weight: 20
+  featured: true
+  short: "Personalised leather key holder"
+  button: "Buy the key holder on eBay"
 
 - name: "Kraft Paper Folder Insert Journal Notebook Cash & Card Holder Passport A6 A5"
   category: "Miscellaneous Bits"
@@ -48,7 +52,6 @@
   image: "mirror-camera-bracket-type-a.jpg"
   alt: "3D printed offset bracket for a mirror dash camera"
   weight: 60
-  featured: true
 
 - name: "Wolfbox Mirror Camera Offset Bracket Type B G900 G930 G850 G840 All Vehicles"
   category: "Miscellaneous Bits"
@@ -84,6 +87,9 @@
   image: "folding-picnic-table.jpg"
   alt: "Laser cut folding picnic table"
   weight: 110
+  featured: true
+  short: "Folding picnic table"
+  button: "Buy the picnic table on eBay"
 
 # ---------- Airsoft Stuff ----------
 
@@ -93,7 +99,6 @@
   image: "odin-sidewinder-adapters.jpg"
   alt: "3D printed speed loader adapters for airsoft magazines"
   weight: 10
-  featured: true
 
 - name: "ODIN M12 Speedloader Universal Adapter AEG Magazine Airsoft with BB Retention"
   category: "Airsoft Stuff"
@@ -129,7 +134,6 @@
   image: "molle-retention-system.jpg"
   alt: "3D printed MOLLE retention holder for an airsoft rifle"
   weight: 60
-  featured: true
 
 - name: "Spare Rail Adapter for Airsoft MOLLE Retention System Primary Holder SARS"
   category: "Airsoft Stuff"

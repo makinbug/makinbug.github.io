@@ -1,0 +1,21 @@
+{{- /* Top of the home page: headline, one line, button and the big photo. The words are in content/_index.md. */ -}}
+<div class="home-hero">
+  <h1>{{ range .Params.headline }}<span class="mb-line">{{ . }}</span> {{ end }}</h1>
+  {{- with .Params.lede }}
+  <p>{{ . }}</p>
+  {{- end }}
+  {{- with .Params.button }}
+  <a class="home-btn" href="{{ .link | relURL }}">{{ .text }}</a>
+  {{- end }}
+  {{- with .Params.photo }}
+  <figure>
+    {{ partials.Include "home-photo.html" (dict "image" .image "alt" .alt "widths" (slice 480 800 1200 1600) "sizes" "(min-width: 75em) 1152px, 94vw" "first" true) }}
+    {{- with .caption }}
+    <figcaption>{{ . }}</figcaption>
+    {{- end }}
+  </figure>
+  {{- with .button }}
+  <a class="home-btn" href="{{ .link | relURL }}">{{ .text }}</a>
+  {{- end }}
+  {{- end }}
+</div>

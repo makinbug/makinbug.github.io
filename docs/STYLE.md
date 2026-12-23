@@ -2,6 +2,29 @@
 
 Stage 5, 30 Oct 2026. The styles live in `assets/css/custom.css`. This page says why they look the way they do.
 
+The home page has a new look since Stage 11. See "Home page" below. The other sections still describe the other pages, until Stage 12 brings them in line.
+
+## Home page (Stage 11, 23 Dec 2026)
+
+Adi's choice: warm, soft and quiet, with large photos of real work. No outlines, no coloured blocks and no red buttons.
+
+| Part | Style |
+| --- | --- |
+| Page | Paper `#faf9f5` |
+| Buttons and boxes | `#e6e3da`. Buttons go to `#d6d3c9` when you point at them |
+| Text | `#2b2521`. Quiet text uses `#5e554c` |
+| Logo red `#8d0100` | The logo, the current page in the menu, links you point at, and the keyboard focus ring |
+| Headings | Gelasio, regular weight. 40px to 76px for the headline, 34px to 52px for sections |
+| Other text | MB Text, 20px |
+| Round corners | 24px for photos and boxes, 16px for buttons |
+| Space between sections | 88px on the phone, 128px on the laptop |
+
+- Links have no underline. The three services have no arrow or button: the whole block, with its photo, is the link.
+- **MB Text** is Carlito, cut down to the letters we use so it loads fast. Its licence keeps the name "Carlito" for unchanged files, so our copy has its own name. Both fonts are open source (SIL Open Font License). The licence files are in `static/fonts/`.
+- The words and photo names are in `content/_index.md`.
+- Text contrast passes WCAG 2.2 level AA. The lowest is quiet text on a box, 5.7 to 1.
+- "Skip to content" is on every page. It shows only when a keyboard user reaches it.
+
 ## What Adi asked for
 
 - A calm, warm look like claude.ai: off-white page, serif headings, plain sans text, lots of space.
@@ -60,7 +83,7 @@ Sizes (phone, then laptop):
 
 - Main button: Logo red, white text, 8px round corners, 12px by 20px padding, weight 600. Hover goes to `#6e0100`.
 - Second button: no fill, Ink text, 1px line in `#d6d3c9`, same shape. Hover fills with Sand.
-- The eBay button is always the main button. Its text is always "Buy on eBay".
+- The eBay button is always the main button. On the Made to Order page its text is always "Buy on eBay".
 - Every link and button shows a 2px Logo red focus ring for keyboard users.
 
 ## Cards
@@ -72,7 +95,7 @@ Sizes (phone, then laptop):
 
 ## Colour blocks
 
-A row of stepped soft blocks (amber, coral, a small red one) sits under the home headline and above the footer. They are pure CSS, so they cost nothing to load. This is the one bold touch. Don't add more.
+A row of stepped soft blocks (amber, coral, a small red one) sits above the footer on every page except the home page. They are pure CSS, so they cost nothing to load. This is the one bold touch. Don't add more.
 
 ## Logo and icons
 
